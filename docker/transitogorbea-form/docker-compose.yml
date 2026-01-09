@@ -1,0 +1,47 @@
+
+services:
+  app:
+    build: 
+      context: . 
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: munigorbea_tto
+      DB_USER: admintransito
+      DB_PASSWORD: admintto_gorbea
+
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - .:/var/www/html 
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app 
+
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: secure_root_password
+      MYSQL_DATABASE: munigorbea_tto
+      MYSQL_USER: admintransito
+      MYSQL_PASSWORD: admintto_gorbea
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    links:
+      - db:mysql 
+    ports:
+      - '8081:80' 
+    environment:
+      PMA_HOST: db 
+      MYSQL_ROOT_PASSWORD: secure_root_password 
+    restart: always
+
+volumes:
+  db_data: 

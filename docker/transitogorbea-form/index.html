@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitud de Hora para Licencias de Conducir</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+        crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .card {
+            min-height: 65vh
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper d-flex align-items-stretch">
+        <nav class="shadow mb-5 bg-body-tertiary rounded" id="sidebar">
+            <div class="custom-menu">
+                <button type="button" id="sidebarCollapse" class="btn btn-dark">
+                    <i class="fa fa-bars bi bi-list"></i>
+                    <span class="sr-only">Menu</span>
+                </button>
+            </div>
+            <ul class="nav flex-column nav-underline justify-content-around ms-2" id="stepTabs">
+                <!-- TAB LOGO -->
+                <div class="container text-center" id="munilogo">
+                    <a class="navbar-brand
+                    ">
+                        <img src="logomuni.png" alt="MuniLogo" height="140">
+                    </a>
+                </div>
+                <!-- TAB DATOS PERSONALES -->
+                <li class="nav-item">
+                    <a class="nav-link active" data-bs-toggle="pill" href="#step1">
+                        <span class="step-content">
+                            <i class="bi bi-person me-2"></i>Datos Personales
+                        </span>
+                    </a>
+                </li>
+                <!-- TAB LICENCIA DE CONDUCIR -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="pill" href="#step2">
+                        <span class="step-content"> <i class="bi bi-person-vcard me-2"></i>Licencia de
+                            Conducir
+                        </span>
+                    </a>
+                </li>
+                <!-- TAB INFORMACION LABORAL -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="pill" href="#step3"> <span class="step-content"><i
+                                class="bi bi-briefcase me-2"></i>Informacion Laboral</span> </a>
+                </li>
+                <!-- TAB ESTADO DE SALUD -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="pill" href="#step4"> <span class="step-content"> <i
+                                class="bi bi-clipboard-plus me-2"></i>Estado de Salud</span> </a>
+                </li>
+                <!-- TAB DECLARACION DE SALUD -->
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#step5">
+                        <span class="step-content "> <i class="bi bi-pen me-2"></i>Declaración de
+                            Salud</span>
+                    </a>
+                </li>
+                <!-- TAB CONSUMO DE DROGAS -->
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#step6">
+                        <span class="step-content"> <i class="bi bi-capsule me-2"></i>Consumo de
+                            Drogas</span>
+                    </a>
+                </li>
+                <!-- TAB CEDULA DE IDENTIDAD -->
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#step7"> <span
+                            class="step-content"> <i class="bi bi bi-person-badge me-2"></i>Cedula de
+                            Identidad</span> </a>
+                </li>
+                <!-- TAB LICENCIA DEL CONDUCTOR -->
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#step8"> <span
+                            class="step-content"> <i class="bi bi-person-vcard-fill me-2"></i>Foto
+                            Licencia</span> </a>
+                </li>
+                <!-- TAB CONFIRMACION -->
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#step9"> <span
+                            class="step-content"> <i class="bi bi-pencil-square me-2"></i>Confirmacion</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page Content  -->
+        <div id="content" class="p-4 p-md-4 pt-5">
+
+            <div class="container justify-content-center text-center">
+
+                <h2 class="mt-2" id="tituloform">Formulario Único - Solicitud de Hora <br>para Licencias de Conducir
+                </h2>
+            </div>
+
+            <form id="formularioTotal" method="POST" enctype="multipart/form-data">
+                <div class="tab-content mt-2">
+
+                    <!-- =========================================== 1. DATOS USUARIO -->
+                    <div class="tab-pane fade show active" id="step1">
+                        <div class="card border">
+                            <div class="card-body">
+                                <h4 class="mb-3">I. Declaración de Estado de Salud</h4>
+
+                                <section class="mb-4">
+                                    <div class="in-flex">
+                                        <p>
+                                            Se solicita que responda las siguientes preguntas referidas a su estado
+                                            de
+                                            salud. Sus respuestas serán tratadas en forma confidencial, de manera
+                                            que puede
+                                            contestar con sinceridad.
+                                        </p>
+                                        <p>
+                                            Si usted presenta problemas de salud, ello no es causa para impedir la
+                                            obtención
+                                            o renovación de su licencia de conducir, mientras tome los cuidados
+                                            necesarios
+                                            para efectuar una conducción segura.
+                                        </p>
+                                        <p>
+                                            El espíritu de estas medidas es resguardar su propia seguridad y salud,
+                                            como las
+                                            de todas las personas que comparten el espacio público.
+                                        </p>
+                                    </div>
+                                    <div class="in-flex2">
+                                        <p>
+                                            Declaro estar en conocimiento de que mi estado de salud puede incidir,
+                                            en favor
+                                            o en detrimento, de la seguridad vial al momento de conducir un
+                                            vehículo.
+                                        </p>
+                                        <p>
+                                            Por ello, me comprometo a entregar información veraz y completa respecto
+                                            a mis
+                                            antecedentes médicos, incluyendo enfermedades físicas o psíquicas,
+                                            intervenciones o tratamientos médicos, actuales o pasados.
+                                        </p>
+                                        <p><b>Complete los siguientes datos para validar esta declaración:</b></p>
+                                    </div>
+                                </section>
+                                <div class="row g-3">
+
+                                    <!-- Nombre -->
+                                    <div class="col-md-6">
+                                        <label for="nombre" class="form-label"><b>Nombre y Apellido: </b></label>
+                                        <input type="text" class="form-control" id="nombre" name="nombre"
+                                            placeholder="Ingresa nombre(s) y apellido(s)" autocomplete="off" required>
+                                        <div class="invalid-feedback">
+                                            Por favor, ingresa tu nombre y tu apellido.
+                                        </div>
+                                    </div>
+
+                                    <!-- RUT -->
+                                    <div class="col-md-6">
+                                        <label for="run" class="form-label"><b>RUT: </b></label>
+                                        <input type="text" class="form-control" name="rut" id="rut" maxlength="11"
+                                            placeholder="Ingresa tu RUT sin punto y con guión" autocomplete="off"
+                                            required>
+                                        <div class="invalid-feedback">
+                                            El RUT ingresado no es válido. Ingresa tu RUT sin punto y con guión.
+                                        </div>
+                                    </div>
+
+                                    <!-- Edad -->
+                                    <div class="col-md-6">
+                                        <label for="edad" class="form-label"><b>Edad: </b></label>
+                                        <input type="number" class="form-control" name="edad" id="edad" min="17"
+                                            max="120" placeholder="Indica tu edad" required>
+                                        <div class="invalid-feedback">
+                                            Tu edad no debe ser menor a 17 años.
+                                        </div>
+                                    </div>
+
+                                    <!-- Peso -->
+                                    <div class="col-md-6">
+                                        <label for="peso" class="form-label"><b>Peso: </b></label>
+                                        <input type="number" step="0.1" class="form-control" name="peso" id="peso"
+                                            placeholder="Escribe tu peso en kg." min="40" required>
+                                        <div class="invalid-feedback">
+                                            Ingresa un peso válido.
+                                        </div>
+                                    </div>
+
+                                    <!-- Sexo -->
+                                    <div class="col-md-6">
+                                        <label for="sexo" class="form-label"><b>Sexo: </b></label>
+                                        <select class="form-select" id="sexo" name="sexo" required>
+                                            <option value="" disabled selected>Seleccione</option>
+                                            <option value="Masculino">Masculino</option>
+                                            <option value="Femenino">Femenino</option>
+                                            <option value="Otro">Otro</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Estatura -->
+                                    <div class="col-md-6">
+                                        <label for="estatura" class="form-label"><b>Estatura: </b></label>
+                                        <input type="number" step="0.1" class="form-control" name="estatura"
+                                            id="estatura" placeholder="Escribe tu estatura en cm." min="150" required>
+                                        <div class="invalid-feedback">
+                                            Ingresa una estatura válida.
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12 fs-5">
+                                        <p> <strong> Datos de Contacto</strong>
+                                            <hr>
+                                        </p>
+                                    </div>
+
+                                    <!-- Correo -->
+                                    <div class="col-md-6">
+                                        <label for="correo" class="form-label"> <b>Correo Electrónico: </b> </label>
+                                        <input type="email" class="form-control" name="correo" id="correo"
+                                            placeholder="Ingresa tu correo (Ej. nombre@ejemplo.com)" required
+                                            autocomplete="off">
+                                        <div class="invalid-feedback">
+                                            Por favor, ingresa tu correo correctamente. (Ej. nombre@ejemplo.com)
+                                        </div>
+                                    </div>
+
+                                    <!-- Celular -->
+                                    <div class="col-md-6">
+                                        <label for="celular" class="form-label"> <b>Número de Celular</b> </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="basic-addon1">+56 9</span>
+                                            <input type="text" class="form-control" id="celular" name="celular"
+                                                placeholder="Ej: 1234 5678" aria-label="Celular"
+                                                aria-describedby="basic-addon1" maxlength="9" pattern="\d{4} \d{4}"
+                                                autocomplete="off" required>
+                                        </div>
+                                        <div class="invalid-feedback">
+                                            Ingrese un número de celular válido
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <hr>
+
+                                <!-- Botón siguiente -->
+                                <div class="text-end mt-4">
+                                    <button type="button" class="btn btn-primary btn-step"
+                                        onclick="if(validarCamposStep(1)) nextStep(2); window.scrollTo({top: 0, behavior: 'smooth'})">
+                                        Siguiente <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- =========================================== 2. LICENCIA -->
+                    <div class="tab-pane fade" id="step2">
+                        <div class="card border">
+                            <div class="card-body">
+                                <h4 class="mb-3">II. Datos de Licencia de Conducir</h4>
+                                <!-- Tiene Licencia -->
+                                <div class="row mb-3">
+                                    <label class="col-form-label" id="posee-licencia"><b>¿Posee Licencia
+                                            Conductor?</b></label>
+                                    <div class="col-sm-8">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="posee_licencia"
+                                                value="Si" required
+                                                onchange="toggleLicencia(true); toggleHabitos(true); toggleFotoLicencia(true);">
+                                            <label class="form-check-label">Sí</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="posee_licencia"
+                                                value="No"
+                                                onchange="toggleLicencia(false); toggleHabitos(false); toggleFotoLicencia(false);">
+                                            <label class="form-check-label">No</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="bloqueLicencia">
+
+                                    <!-- Profesionales -->
+                                    <div class="row mb-3">
+                                        <label class="col-form-label">Profesionales:</label>
+                                        <div class="col-sm-10">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="profesional"
+                                                    value="A-1"><label class="form-check-label">A‑1</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="profesional"
+                                                    value="A-2"><label class="form-check-label">A‑2</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="profesional"
+                                                    value="A-3"><label class="form-check-label">A‑3</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="profesional"
+                                                    value="A-4"><label class="form-check-label">A‑4</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="profesional"
+                                                    value="A-5"><label class="form-check-label">A‑5</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- No Profesionales -->
+                                    <div class="row mb-3">
+                                        <label class="col-form-label">No Profesionales:</label>
+                                        <div class="col-sm-10">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="no_profesional"
+                                                    value="B"><label class="form-check-label">B</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="no_profesional"
+                                                    value="C"><label class="form-check-label">C</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Especiales -->
+                                    <div class="row mb-3">
+                                        <label class="col-form-label">Especiales:</label>
+                                        <div class="col-sm-10">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="especiales"
+                                                    value="D"><label class="form-check-label">D</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="especiales"
+                                                    value="E"><label class="form-check-label">E</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="especiales"
+                                                    value="F"><label class="form-check-label">F</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Obtenida antes del 08 de marzo de 1997 -->
+                                    <div class="row mb-3">
+                                        <label class="col-form-label">Obtenida antes del 08 marzo de 1997:</label>
+                                        <div class="col-sm-10">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="antes_fecha"
+                                                    value="A-1"><label class="form-check-label">A‑1</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="antes_fecha"
+                                                    value="A-2"><label class="form-check-label">A‑2</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <input type="hidden" name="profesional" value="No">
+                                <input type="hidden" name="no_profesional" value="No">
+                                <input type="hidden" name="especiales" value="No">
+                                <input type="hidden" name="antes_fecha" value="No">
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary btn-step" onclick="prevStep(1)"><i
+                                            class="bi bi-arrow-left"></i>&nbsp;Atrás</button>
+                                    <button type="button" class="btn btn-primary"
+                                        onclick="if(validarCamposStep(2) && validarLicencia()) nextStep(3)">
+                                        Siguiente <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- =========================================== 3. DATOS LABORALES -->
+                    <div class="tab-pane fade" id="step3">
+                        <div class="card border">
+                            <div class="card-body">
+                                <h4 class="mb-3">III. Datos Laborales</h4>
+
+                                <!-- Estudios -->
+                                <div class="row mb-3">
+                                    <label class="col-form-label">Estudios:</label>
+                                    <div class="col-sm-12">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="estudios"
+                                                value="E. Basica incompleta" required>
+                                            <label class="form-check-label">E. Básica incompleta</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="estudios"
+                                                value="E. Basica completa">
+                                            <label class="form-check-label">E. Básica completa</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="estudios"
+                                                value="E. Media">
+                                            <label class="form-check-label">E. Media</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="estudios"
+                                                value="E. Superior">
+                                            <label class="form-check-label">E. Superior</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Situación Laboral -->
+                                <div class="row mb-3">
+                                    <label class="col-form-label">Situación Laboral:</label>
+                                    <div class="col-sm-9">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="situacion"
+                                                value="Activo(a)" required
+                                                onchange="toggleJornadaSegunSituacion(this.value)">
+                                            <label class="form-check-label">Activo(a)</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="situacion"
+                                                value="Desempleado(a)"
+                                                onchange="toggleJornadaSegunSituacion(this.value)">
+                                            <label class="form-check-label">Desempleado(a)</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="situacion"
+                                                value="Jubilado(a)" onchange="toggleJornadaSegunSituacion(this.value)">
+                                            <label class="form-check-label">Jubilado(a)</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="situacion"
+                                                value="Estudiante" onchange="toggleJornadaSegunSituacion(this.value)">
+                                            <label class="form-check-label">Estudiante</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="situacion"
+                                                value="Labores de casa"
+                                                onchange="toggleJornadaSegunSituacion(this.value)">
+                                            <label class="form-check-label">Labores de casa</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="situacion"
+                                                value="Pensionado(a)"
+                                                onchange="toggleJornadaSegunSituacion(this.value)">
+                                            <label class="form-check-label">Pensionado(a)</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Oficio o Profesión -->
+
+                                <div class="row mb-3" id="bloqueProfesion" style="display: none;">
+                                    <label class="col-form-label">Oficio / Profesión:</label>
+                                    <div class="col-sm-6">
+                                        <input type="text" class="form-control" id="oficio" name="oficio"
+                                            placeholder="Escribe tu oficio" autocomplete="off" required>
+                                    </div>
+                                </div>
+
+
+                                <!-- Jornada laboral -->
+                                <div class="row mb-3" id="bloqueJornada" style="display: none;">
+
+                                    <label class="col-form-label">Jornada laboral:</label>
+                                    <div class="col-sm-9">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="jornada" value="Diurna"
+                                                required onchange="checkHorarioVisibility(this.value)">
+                                            <label class="form-check-label">Diurna</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="jornada" value="Turno"
+                                                onchange="checkHorarioVisibility(this.value)">
+                                            <label class="form-check-label">Turno</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Horario -->
+                                <div class="row mb-3" id="bloqueHorario" style="display: none;">
+                                    <label class="col-form-label">¿Cuál?</label>
+                                    <div class="col-sm-9">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="horario" value="Fijo"
+                                                required>
+                                            <label class="form-check-label">Fijo</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="horario"
+                                                value="Rotativo">
+                                            <label class="form-check-label">Rotativo</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" name="hidden_jornada" value="">
+                                <input type="hidden" name="hidden_horario" value="">
+                                <input type="hidden" name="hidden_profesion" value="">
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary btn-step" onclick="prevStep(2)"><i
+                                            class="bi bi-arrow-left"></i>&nbsp;Atrás</button>
+                                    <button type="button" class="btn btn-primary btn-step"
+                                        onclick="if(validarCamposStep(3)) nextStep(4)">Siguiente <i
+                                            class="bi bi-arrow-right"> </i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- =========================================== 4. SALUD -->
+                    <div class="tab-pane fade" id="step4">
+                        <div class="card border">
+                            <div class="card-body">
+                                <h4 class="mb-3">IV. Antecedentes y situación actual</h4>
+                                <p>Responda las 41 preguntas seleccionando "Sí" o "No". Algunas preguntas pueden
+                                    tener
+                                    campos adicionales de texto según la respuesta.</p>
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <div class="col-md-6" id="saludCol1">
+
+                                            <!-- Pregunta 1 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">1. Válvula Cardiaca: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="valvula_cardiaca"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="valvula_cardiaca"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 2 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">2. By-pass Coronario:</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="bypass_coronario"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="bypass_coronario"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 3 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">3. Implante Marcapasos: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="implante_marcapasos" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="implante_marcapasos" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 4 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">4. Cataratas: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="cataratasSi"
+                                                        name="cataratas_radio" value="Si"
+                                                        onchange="mostrarOpcionesCataratas(true)" required>
+                                                    <label class="form-check-label" for="cataratasSi">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="cataratasNo"
+                                                        name="cataratas_radio" value="No"
+                                                        onchange="mostrarOpcionesCataratas(false)">
+                                                    <label class="form-check-label" for="cataratasNo">No</label>
+                                                </div>
+                                                <div id="opcionesCataratas" style="display:none;" class="mt-2">
+                                                    <label>¿En qué ojo?</label><br>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="cataratas_ojo" value="Ojo izquierdo"
+                                                            onchange="actualizarCataratas('Ojo izquierdo')" required>
+                                                        <label class="form-check-label">Izquierdo</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="cataratas_ojo" value="Ojo derecho"
+                                                            onchange="actualizarCataratas('Ojo derecho')">
+                                                        <label class="form-check-label">Derecho</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="cataratas_ojo" value="Ambos ojos"
+                                                            onchange="actualizarCataratas('Ambos ojos')">
+                                                        <label class="form-check-label">Ambos</label>
+                                                    </div>
+                                                    <input type="hidden" id="cataratas" name="cataratas" value=""
+                                                        required>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 5 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">5. Glaucoma: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="glaucomaSi"
+                                                        name="glaucoma_radio" value="Si"
+                                                        onchange="mostrarOpcionesGlaucoma(true)" required>
+                                                    <label class="form-check-label" for="glaucomaSi">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="glaucomaNo"
+                                                        name="glaucoma_radio" value="No"
+                                                        onchange="mostrarOpcionesGlaucoma(false)">
+                                                    <label class="form-check-label" for="glaucomaNo">No</label>
+                                                </div>
+                                                <div id="opcionesGlaucoma" style="display:none;" class="mt-2">
+                                                    <label>¿En qué ojo?</label><br>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio" name="glaucoma_ojo"
+                                                            value="Ojo izquierdo"
+                                                            onchange="actualizarGlaucoma('Ojo izquierdo')" required>
+                                                        <label class="form-check-label">Izquierdo</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio" name="glaucoma_ojo"
+                                                            value="Ojo derecho"
+                                                            onchange="actualizarGlaucoma('Ojo derecho')">
+                                                        <label class="form-check-label">Derecho</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio" name="glaucoma_ojo"
+                                                            value="Ambos ojos"
+                                                            onchange="actualizarGlaucoma('Ambos ojos')">
+                                                        <label class="form-check-label">Ambos</label>
+                                                    </div>
+                                                    <input type="hidden" id="glaucoma" name="glaucoma" value=""
+                                                        required>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 6 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">6. Enfermedad de la retina o
+                                                    Mácula</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="retinaSi"
+                                                        name="enfermedad_retina_radio" value="Si"
+                                                        onchange="mostrarOpcionesRetina(true)" required>
+                                                    <label class="form-check-label" for="retinaSi">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="retinaNo"
+                                                        name="enfermedad_retina_radio" value="No"
+                                                        onchange="mostrarOpcionesRetina(false)">
+                                                    <label class="form-check-label" for="retinaNo">No</label>
+                                                </div>
+                                                <div id="opcionesRetina" style="display:none;" class="mt-2">
+                                                    <label>¿En qué ojo?</label><br>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="enfermedad_retina_ojo" value="Ojo izquierdo"
+                                                            onchange="actualizarRetina('Ojo izquierdo')" required>
+                                                        <label class="form-check-label">Izquierdo</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="enfermedad_retina_ojo" value="Ojo derecho"
+                                                            onchange="actualizarRetina('Ojo derecho')">
+                                                        <label class="form-check-label">Derecho</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="enfermedad_retina_ojo" value="Ambos ojos"
+                                                            onchange="actualizarRetina('Ambos ojos')">
+                                                        <label class="form-check-label">Ambos</label>
+                                                    </div>
+                                                    <input type="hidden" id="enfermedad_retina" name="enfermedad_retina"
+                                                        value="" required>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 7 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">7. Operación de los ojos:</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="operacion_ojos"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="operacion_ojos"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 8 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">8. ¿Usa lentes de cerca?</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="usa_lentes_cerca"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="usa_lentes_cerca"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 9 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">9. ¿Usa lentes de lejos?</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="usa_lentes_lejos"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="usa_lentes_lejos"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 10 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">10. Enfermedades u operaciones de los
+                                                    oídos</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="enfermedad_oidos"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="enfermedad_oidos"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 11 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">11. Mareos, vértigos o problemas de
+                                                    equilibrio:</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="mareos_vertigo"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="mareos_vertigo"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 12 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">12. ¿Usa audífonos para escuchar
+                                                    mejor?</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="usa_audifonos"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="usa_audifonos"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 13 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">13. Desmayo o pérdida de conciencia:
+                                                </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="desmayo_conciencia" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="desmayo_conciencia" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 14 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">14. Epilepsia o crisis convulsivas:
+                                                </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="epilepsia_convulsiones" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="epilepsia_convulsiones" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 15 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">15. Pérdida de fuerza en
+                                                    extremidades</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="perdida_fuerza"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="perdida_fuerza"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 16 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">16. Esclerosis Múltiple: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="esclerosis_multiple" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="esclerosis_multiple" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 17 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">17. Enfermedad de Parkinson: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="parkinson"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="parkinson"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 18 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">18. TEC (Traumatismo Encéfalo
+                                                    Craneano)</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="tec" value="Si"
+                                                        required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="tec" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 19 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">19. Pérdida, ausencia o malformación de
+                                                    una
+                                                    extremidad, o parte de ella: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="perdida_extremidad" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="perdida_extremidad" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 20 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">20. Dificultad para hablar o escribir:
+                                                </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="dificultad_hablar_escribir" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="dificultad_hablar_escribir" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 21 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">21. Hipertensión arterial: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="hipertension"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="hipertension"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 22 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">22. ¿Se siente a menudo cansado, fatigado,
+                                                    o con
+                                                    sueño durante el día?</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="cansancio_diurno"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="cansancio_diurno"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6" id="saludCol2">
+
+                                            <!-- Pregunta 23 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">23. Diabetes:</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="diabetes"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="diabetes"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 24 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">24. Dificultad para respirar: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="dificultad_respirar" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="dificultad_respirar" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 25 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">25. Palpitaciones: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="palpitaciones"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="palpitaciones"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 26 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">26. Dolor en el pecho al hacer esfuerzos:
+                                                </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="dolor_pecho_esfuerzo" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="dolor_pecho_esfuerzo" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 27 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">27. Enfermedad renal:</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="enfermedad_renal"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="enfermedad_renal"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 28 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">28. Olvidos frecuentes que le llamen la
+                                                    atención:
+                                                </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="olvidos_frecuentes" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="olvidos_frecuentes" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 29 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">29. Problemas psicológicos o emocionales:
+                                                </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="problemas_psicologicos" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="problemas_psicologicos" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 30 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">30. Trastornos psiquiátricos: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="trastornos_psiquiatricos" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="trastornos_psiquiatricos" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 31 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">31. Cáncer: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="cancerSi"
+                                                        name="cancer_radio" value="Si"
+                                                        onchange="mostrarInputCancer(true)" required>
+                                                    <label class="form-check-label" for="cancerSi">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="cancerNo"
+                                                        name="cancer_radio" value="No"
+                                                        onchange="mostrarInputCancer(false)">
+                                                    <label class="form-check-label" for="cancerNo">No</label>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3" id="inputTipoCancer" style="display: none;">
+                                                <label class="form-label">¿Cuál?</label>
+                                                <input type="text" class="form-control" id="textoCancer"
+                                                    name="textoCancer" placeholder="Especificar tipo" autocomplete="off"
+                                                    required>
+                                            </div>
+                                            <input type="hidden" id="cancer" name="cancer" value="">
+
+                                            <!-- Pregunta 32 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">32. Enfermedad del hígado: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="enfermedad_higado" value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio"
+                                                        name="enfermedad_higado" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 33 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">33. Accidente cerebro vascular o derrame
+                                                    cerebral:
+                                                </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="acv" value="Si"
+                                                        required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="acv" value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 34 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">34. Problemas para dormir: </label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="problemas_dormir"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="problemas_dormir"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 35 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">35. ¿Usted ronca? (más fuerte que hablar o
+                                                    se
+                                                    escucha en piezas vecinas)</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="ronquidos"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="ronquidos"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 36 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">36. ¿Alguien ha visto que pare de respirar
+                                                    cuando
+                                                    duerme?</label><br>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="apneas_sueno"
+                                                        value="Si" required>
+                                                    <label class="form-check-label">Sí</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="apneas_sueno"
+                                                        value="No">
+                                                    <label class="form-check-label">No</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pregunta 37  -->
+                                            <div class="mb-3">
+                                                <label class="form-label">37. Enfermedades del corazón:</label>
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr class="table-light text-center">
+                                                            <th> </th>
+                                                            <th>Sí</th>
+                                                            <th>No</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody class="text-center align-middle">
+                                                        <tr>
+                                                            <td class="text-start">Insuficiencia cardíaca</td>
+                                                            <td><input type="radio" name="insuficiencia_cardiaca"
+                                                                    value="Si" required></td>
+                                                            <td><input type="radio" name="insuficiencia_cardiaca"
+                                                                    value="No"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="text-start">Infartos</td>
+                                                            <td><input type="radio" name="infartos" value="Si" required>
+                                                            </td>
+                                                            <td><input type="radio" name="infartos" value="No"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="text-start">Anginas de pecho</td>
+                                                            <td><input type="radio" name="anginas_pecho" value="Si"
+                                                                    required></td>
+                                                            <td><input type="radio" name="anginas_pecho" value="No">
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="text-start">Arritmias</td>
+                                                            <td><input type="radio" name="arritmias" value="Si"
+                                                                    required>
+                                                            </td>
+                                                            <td><input type="radio" name="arritmias" value="No">
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <input type="hidden" name="enfermedades_corazon" id="enfermedades_corazon">
+
+                                            <!-- Pregunta 38 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">38. ¿Operado de algo?</label>
+                                                <div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio" id="operadoSi"
+                                                            name="operado_radio" value="Si"
+                                                            onchange="mostrarInputOperado(true)" required>
+                                                        <label class="form-check-label" for="operadoSi">Sí</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio" id="operadoNo"
+                                                            name="operado_radio" value="No"
+                                                            onchange="mostrarInputOperado(false)">
+                                                        <label class="form-check-label" for="operadoNo">No</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3" id="inputOperado" style="display: none;">
+                                                <label class="form-label">¿De qué?</label>
+                                                <input type="text" class="form-control" id="textoOperado"
+                                                    name="textoOperado" placeholder="Especificar operación"
+                                                    autocomplete="off" required>
+                                            </div>
+                                            <input type="hidden" id="operado" name="operado" value="">
+
+                                            <!-- Pregunta 39  -->
+                                            <div class="mb-3">
+                                                <label class="form-label">39. Otra enfermedad:</label>
+                                                <div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            id="otraEnfermedadSi" name="otra_enfermedad_radio"
+                                                            value="Si" onchange="mostrarInputEnfermedad(true)" required>
+                                                        <label class="form-check-label"
+                                                            for="otraEnfermedadSi">Sí</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            id="otraEnfermedadNo" name="otra_enfermedad_radio"
+                                                            value="No" onchange="mostrarInputEnfermedad(false)">
+                                                        <label class="form-check-label"
+                                                            for="otraEnfermedadNo">No</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3" id="inputOtraEnfermedad" style="display: none;">
+                                                <label class="form-label">¿Cuál?</label>
+                                                <input type="text" class="form-control" id="textoOtraEnfermedad"
+                                                    name="textoOtraEnfermedad" placeholder="Especificar enfermedad"
+                                                    autocomplete="off" required>
+                                            </div>
+                                            <input type="hidden" id="otra_enfermedad" name="otra_enfermedad" value="">
+
+                                            <!-- Pregunta 40 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">40. ¿Ha estado con licencia médica de más
+                                                    de un
+                                                    mes en el último año?</label>
+                                                <div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio" id="licenciaMasSi"
+                                                            name="licencia_mas_radio" value="Si"
+                                                            onchange="mostrarInputLicencia(true)" required>
+                                                        <label class="form-check-label" for="licenciaMasSi">Sí</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio" id="licenciaMasNo"
+                                                            name="licencia_mas_radio" value="No"
+                                                            onchange="mostrarInputLicencia(false)">
+                                                        <label class="form-check-label" for="licenciaMasNo">No</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3" id="inputLicenciaMas" style="display: none;">
+                                                <label class="form-label">¿Por qué?</label>
+                                                <input type="text" class="form-control" id="textoLicenciaMas"
+                                                    name="textoLicenciaMas" placeholder="Especificar motivo"
+                                                    autocomplete="off" required>
+                                            </div>
+                                            <input type="hidden" id="licencia_mas" name="licencia_mas" value="">
+
+                                            <!-- Pregunta 41 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">41. ¿Ha tomado o usado algún medicamento
+                                                    en el
+                                                    último mes?</label>
+                                                <div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="uso_medicamento" value="Si"
+                                                            onclick="mostrarTablaMedicamentos(true)" required>
+                                                        <label class="form-check-label">Sí</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="uso_medicamento" value="No"
+                                                            onclick="mostrarTablaMedicamentos(false)">
+                                                        <label class="form-check-label">No</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Tabla de medicamentos -->
+                                            <div id="tablaMedicamentosContainer" style="display: none;">
+                                                <div class="table-responsive">
+                                                    <table id="tablaMedicamentos"
+                                                        class="table table-bordered table-striped">
+                                                        <thead class="table-light">
+                                                            <tr>
+                                                                <th>Medicamento</th>
+                                                                <th>Cantidad/Día</th>
+                                                                <th>¿Por qué?</th>
+                                                                <th>Agregar</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><input type="text" name="medicamento_array[]"
+                                                                        class="form-control input-medicamento"
+                                                                        placeholder="Escribe nombre" autocomplete="off"
+                                                                        required></td>
+                                                                <td><input type="number" name="cantidad_array[]"
+                                                                        class="form-control input-cantidad"
+                                                                        placeholder="Escribe cantidad/día"
+                                                                        autocomplete="off" required></td>
+                                                                <td><input type="text" name="motivo_array[]"
+                                                                        class="form-control input-motivo"
+                                                                        placeholder="Escribe el motivo"
+                                                                        autocomplete="off" required></td>
+                                                                <td class="text-center">
+                                                                    <button type="button" class="btn btn-success btn-sm"
+                                                                        onclick="agregarFila()">+</button>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                            <input type="hidden" id="medicamento" name="medicamento" value="">
+                                            <input type="hidden" id="cantidad" name="cantidad" value="">
+                                            <input type="hidden" id="motivo" name="motivo" value="">
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary btn-step" onclick="prevStep(3)">
+                                        <i class="bi bi-arrow-left"></i>&nbsp;Atrás
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-step"
+                                        onclick="if(validarCamposStep(4)) nextStep(5)">Siguiente <i
+                                            class="bi bi-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- =========================================== 5. HÁBITOS -->
+                    <div class="tab-pane fade" id="step5">
+                        <div class="card border">
+                            <div class="card-body">
+                                <div id="bloqueHabitos" style="display:none;">
+                                    <h4 class="mb-3">V. Hábitos y antecedentes como conductor</h4>
+
+                                    <!-- ¿Conduce usted? -->
+                                    <div class="row mb-3">
+                                        <label class="col-sm-4 col-form-label">¿Conduce usted?</label>
+                                        <div class="col-sm-8">
+                                            <select class="form-select" name="conduce" required>
+                                                <option value="" disabled selected>Seleccione</option>
+                                                <option value="Todos los dias">Todos los días</option>
+                                                <option value="Algunos dias de la semana">Algunos días de la semana
+                                                </option>
+                                                <option value="Algunos dias al mes">Algunos días al mes</option>
+                                                <option value="Algunos dias al ano">Algunos días al año</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- ¿Utiliza el vehículo para trabajar? -->
+                                    <div class="row mb-3">
+                                        <label class="col-sm-4 col-form-label">¿Utiliza el vehículo para ir al
+                                            trabajo o
+                                            trabajar?</label>
+                                        <div class="col-sm-8">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="utiliza_trabajo"
+                                                    value="Si" required>
+                                                <label class="form-check-label">Sí</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="utiliza_trabajo"
+                                                    value="No">
+                                                <label class="form-check-label">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ¿Tiene evaluaciones periódicas con médicos? -->
+                                    <div class="row mb-3">
+                                        <label class="col-sm-4 col-form-label">¿Tiene evaluaciones periódicas con
+                                            médicos?</label>
+                                        <div class="col-sm-8">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="evaluacion_medica"
+                                                    value="Si" required>
+                                                <label class="form-check-label">Sí</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="evaluacion_medica"
+                                                    value="No">
+                                                <label class="form-check-label">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ¿Conduce preferentemente en...? -->
+                                    <div class="row mb-3">
+                                        <label class="col-sm-4 col-form-label">¿Conduce preferentemente en?</label>
+                                        <div class="col-sm-8">
+                                            <select class="form-select" name="conduce_lugar" required>
+                                                <option value="" disabled selected>Seleccione</option>
+                                                <option value="Ciudad">Ciudad</option>
+                                                <option value="Carretera">Carretera</option>
+                                                <option value="Ambas">Ambos</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- ¿Ha sufrido algún accidente...? -->
+                                    <div class="row mb-3">
+                                        <label class="col-sm-4 col-form-label">¿Ha sufrido algún accidente de
+                                            tránsito
+                                            grave, que requirió hospitalización?</label>
+                                        <div class="col-sm-8">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="accidente"
+                                                    id="accidenteSi" value="Si" required
+                                                    onchange="toggleAccidente(true)">
+                                                <label class="form-check-label">Sí</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="accidente"
+                                                    id="accidenteNo" value="No" onchange="toggleAccidente(false)">
+                                                <label class="form-check-label">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Detalle del accidente -->
+                                    <div class="row mb-3" id="detalleAccidente" style="display:none;">
+                                        <label class="col-sm-4 col-form-label">Si ha tenido un accidente, ¿a qué se
+                                            debió?,
+                                            ¿secuelas?</label>
+                                        <div class="col-sm-8">
+                                            <textarea class="form-control" name="tenido_accidente" rows="3"
+                                                placeholder="Describa el accidente y sus secuelas" autocomplete="off"
+                                                required></textarea>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="hidden_conduce" value="">
+                                    <input type="hidden" name="hidden_utiliza_trabajo" value="">
+                                    <input type="hidden" name="hidden_evaluacion_medica" value="">
+                                    <input type="hidden" name="hidden_conduce_lugar" value="">
+                                    <input type="hidden" name="hidden_accidente" value="">
+                                    <input type="hidden" name="hidden_tenido_accidente" value="">
+                                </div>
+
+
+                                <!-- Declaración de Salud -->
+                                <div class="in-flex3">
+                                    <div>Declaro estar de acuerdo con la información entregada en <B> mi Declaración
+                                            de
+                                            Estado de Salud. </B></div><br>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="acuerdo_declaracion_salud"
+                                            id="acuerdoSaludSi" value="Si, estoy de acuerdo" required>
+                                        <label class="form-check-label" for="acuerdoSaludSi">Sí, estoy de
+                                            acuerdo</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="acuerdo_declaracion_salud"
+                                            id="acuerdoSaludNo" value="No estoy de acuerdo" required>
+                                        <label class="form-check-label" for="acuerdoSaludSi">No estoy de
+                                            acuerdo</label>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary btn-step" onclick="prevStep(4)">
+                                        <i class="bi bi-arrow-left"></i>&nbsp;Atrás
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-step"
+                                        onclick="if(validarCamposStep(5) && validarAcuerdoDeSalud()) nextStep(6); window.scrollTo({top: 0, behavior: 'smooth'})">Siguiente
+                                        <i class="bi bi-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- =========================================== 6. DROGAS -->
+                    <div class="tab-pane fade" id="step6">
+                        <div class="card border">
+                            <div class="card-body">
+                                <h4 class="mb-3">VI. DECLARACIÓN JURADA SIMPLE (Art. 13 No.4, Ley 18.290) "NO
+                                    CONSUMIDOR DE
+                                    DROGAS"</h4>
+                                <p class="mb-3">"Declaro, que no soy consumidor de drogas, estupefacientes o
+                                    sustancias
+                                    sicotrópicas prohibidas, que alteren o modifiquen la plenitud de las capacidades
+                                    físicas
+                                    o síquicas, conforme a las disposiciones contenidas en la ley nro. 20.000 y su
+                                    reglamento. La fiscalización del cumplimiento de esta disposición se hará de
+                                    acuerdo con
+                                    los artículos 182 y 183 de la Ley de Tránsito No. 18.290"</p>
+                                <div class="row g-3">
+                                    <!-- Nombre -->
+                                    <div class="col-md-6">
+                                        <label for="nombre" class="form-label">Nombre: </label>
+                                        <input type="text" class="form-control" id="nombre_drogas" name="nombre_drogas"
+                                            placeholder="Escribe tu nombre completo" autocomplete="off" required
+                                            readonly>
+                                        <div class="invalid-feedback">
+                                            Por favor, ingresa nombre(s) y apellido(s).
+                                        </div>
+                                    </div>
+
+                                    <!-- RUT -->
+                                    <div class="col-md-6">
+                                        <label for="run" class="form-label">RUT: </label>
+                                        <input type="text" class="form-control" id="rut_drogas" name="rut_drogas"
+                                            placeholder="Ingresa tu RUT sin punto y con guión" autocomplete="off"
+                                            required readonly>
+                                        <div class="invalid-feedback">
+                                            El RUT ingresado no es válido. Ingresa tu RUT sin punto y con guión.
+                                        </div>
+                                    </div>
+
+                                    <!-- Direccion -->
+                                    <div class="col-md-6">
+                                        <label for="direccion" class="form-label">Dirección: </label>
+                                        <input type="text" class="form-control" id="direccion" name="direccion"
+                                            placeholder="Escribe tu calle y número" autocomplete="off" required>
+                                        <div class="invalid-feedback">
+                                            Por favor, ingrese una dirección.
+                                        </div>
+                                    </div>
+
+
+                                    <!-- Ciudad -->
+                                    <div class="col-md-6">
+                                        <label for="ciudad" class="form-label">Ciudad: </label>
+                                        <input type="text" class="form-control" id="ciudad" name="ciudad"
+                                            placeholder="Escribe tu ciudad" autocomplete="off" required>
+                                        <div class="invalid-feedback">
+                                            Por favor, ingrese su ciudad.
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Declaración de No Consumidor de Drogas -->
+                                <div class="in-flex3 mt-4">
+                                    <div>Declaro estar de acuerdo con la información entregada en <B> mi declaración
+                                            de No
+                                            Consumidor de Drogas </B></div><br>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="acuerdo_declaracion_drogas"
+                                            id="acuerdoDrogasSi" value="Si, estoy de acuerdo" required>
+                                        <label class="form-check-label" for="acuerdoDrogasSi">Sí, estoy de
+                                            acuerdo</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="acuerdo_declaracion_drogas"
+                                            id="acuerdoDrogasNo" value="No estoy de acuerdo" required>
+                                        <label class="form-check-label" for="acuerdoDrogasSi">No estoy de
+                                            acuerdo</label>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary btn-step" onclick="prevStep(5)"><i
+                                            class="bi bi-arrow-left"></i>&nbsp;Atrás</button>
+                                    <button type="button" class="btn btn-primary btn-step"
+                                        onclick="if(validarCamposStep(6) && validarAcuerdoDeDrogas()) nextStep(7)">Siguiente
+                                        <i class="bi bi-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- =========================================== 7. CEDULA DE IDENTIDAD -->
+                    <div class="tab-pane fade" id="step7">
+                        <div class="card border">
+                            <div class="card-body">
+                                <h4 class="mb-3">VII. CEDULA DE IDENTIDAD </h4>
+                                <hr>
+                                <div id="alertaCaptura" class="in-flex4">
+                                    <strong>Por favor, suba o capture los siguientes documentos.</strong><br>
+                                    Tome en cuenta los siguientes aspectos:
+                                    <ul style="text-align:left;">
+                                        <li>Las imagenes deben verse claras.</li>
+                                        <li>En caso de subir el documento, se recomienda usar formatos como <strong>PNG,
+                                                JPG o JPEG.</strong> </li>
+                                        <li>Evite que las imagenes se vean borrosas.</li>
+                                        <li>Evite reflejos o sombras sobre el documento.</li>
+                                        <li>Espere a que la imagen se vea nítida antes tomar y envíar.</li>
+                                    </ul>
+                                </div>
+
+
+
+                                <div class="text-center mt-4">
+
+                                    <p style="font-size: large;"><strong>Seleccionar método</strong></p>
+
+                                    <input type="radio" class="btn-check" name="opcion_carnet" id="opcionSubirRadio"
+                                        autocomplete="off" checked data-target="#panel-subirCarnet">
+                                    <label class="btn btn-outline-primary" for="opcionSubirRadio">Subir</label>
+
+                                    <input type="radio" class="btn-check" name="opcion_carnet" id="opcionCapturarRadio"
+                                        autocomplete="off" data-target="#panel-capturarCarnet">
+                                    <label class="btn btn-outline-primary" for="opcionCapturarRadio">Usar Cámara</label>
+                                </div>
+                                <hr>
+
+                                <div class="tab-content" id="nav-tabOpciones">
+
+                                    <div class="content-panel" id="panel-subirCarnet">
+                                        <!-- SUBIR CARNET -->
+                                        <div class="container">
+                                            <div class="table-responsive tabla-documentos">
+                                                <table class="table table-hover align-middle">
+                                                    <thead>
+                                                        <tr>
+                                                            <th scope="col">Descripción</th>
+                                                            <th scope="col" class="text-center">Subir Documentos</th>
+                                                            <th scope="col" class="text-center">Acción</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                <label for="fotoCarnetFrente" class="form-label mb-0">
+                                                                    <i class="bi bi-card-image me-2"></i>
+                                                                    <strong>Adjuntar
+                                                                        frente del carnet</strong>
+                                                                </label>
+                                                            </td>
+                                                            <td class="text-center">
+                                                                <div class="mb-0 mt-3">
+                                                                    <input class="form-control form-control" type="file"
+                                                                        id="fotoCarnetFrente" name="fotoCarnetFrente"
+                                                                        required
+                                                                        onchange="previewImage(this, 'previewCarnetFrente')">
+                                                                </div>
+                                                                <div class="mt-2" id="previewCarnetFrenteContainer">
+                                                                    <img id="previewCarnetFrente" src=""
+                                                                        alt="Vista previa del Frente"
+                                                                        style="max-width: 100%; max-height: 150px; display: none; border: 1px solid #ccc;">
+                                                                </div>
+                                                            </td>
+                                                            <td class="text-center">
+                                                                <button class="btn btn btn-outline-danger"
+                                                                    title="Eliminar archivo"
+                                                                    onclick="limpiarFotoCarnet(this)">
+                                                                    <i class="bi bi-trash"></i> Reiniciar
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <label for="fotoCarnetReverso" class="form-label mb-0">
+                                                                    <i class="bi bi-card-image me-2"></i> <strong>
+                                                                        Adjuntar
+                                                                        reverso del carnet</strong>
+                                                                </label>
+                                                            </td>
+                                                            <td class="text-center">
+                                                                <div class="mb-0 mt-3">
+                                                                    <input class="form-control form-control" type="file"
+                                                                        id="fotoCarnetReverso" name="fotoCarnetReverso"
+                                                                        required
+                                                                        onchange="previewImage(this, 'previewCarnetReverso')">
+                                                                </div>
+                                                                <div class="mt-2" id="previewCarnetReversoContainer">
+                                                                    <img id="previewCarnetReverso" src=""
+                                                                        alt="Vista previa del Reverso"
+                                                                        style="max-width: 100%; max-height: 150px; display: none; border: 1px solid #ccc;">
+                                                                </div>
+                                                            </td>
+                                                            <td class="text-center">
+                                                                <button class="btn btn btn-outline-danger"
+                                                                    title="Eliminar archivo"
+                                                                    onclick="limpiarFotoCarnet(this)">
+                                                                    <i class="bi bi-trash"></i> Reiniciar
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="content-panel" id="panel-capturarCarnet" style="display: none;">
+                                        <!-- CAPTURAR CARNET -->
+                                        <div id="video-container" class="position-relative mx-auto mb-3"
+                                            style="max-width: 400px;">
+                                            <video id="video" autoplay playsinline muted
+                                                style="width: 100%; height: auto; border-radius: 8px; border: 2px solid #ccc;"></video>
+                                            <div id="overlay"
+                                                style="position: absolute; top:0; left:0; width:100%; height:100%; border:3px dashed #999; border-radius:8px; pointer-events:none;">
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-center gap-2 mb-3">
+                                            <button type="button" id="start-btn" class="btn btn-primary">Abrir
+                                                Cámara</button>
+                                            <button type="button" id="capture-btn" class="btn btn-success"
+                                                disabled>Capturar Anverso</button>
+                                            <button type="button" id="restart-btn" class="btn btn-warning"
+                                                disabled>Reiniciar</button>
+                                        </div>
+
+                                        <!-- Datos ocultos -->
+                                        <input type="hidden" name="foto_frente" id="foto_frente">
+                                        <input type="hidden" name="foto_reverso" id="foto_reverso">
+
+                                        <!-- Previews -->
+                                        <div id="front-preview" class="mb-3" style="display:none;">
+                                            <h5 class="text-center">Anverso del carnet:</h5>
+                                            <div
+                                                style="padding: 5px; width: 320px; height: 200px; overflow: hidden; margin: auto;">
+                                                <img id="front-image"
+                                                    style="width: 100%; height: 100%; object-fit: contain;" />
+                                            </div>
+                                        </div>
+
+                                        <div id="back-preview" class="mb-3" style="display:none;">
+                                            <h5 class="text-center">Reverso del carnet:</h5>
+                                            <div
+                                                style="padding: 5px; width: 320px; height: 200px; overflow: hidden; margin: auto;">
+                                                <img id="back-image"
+                                                    style="width: 100%; height: 100%; object-fit: contain;" />
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <hr>
+                                <!-- Navegación -->
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary btn-step" onclick="prevStep(6)">
+                                        <i class="bi bi-arrow-left"></i>&nbsp;Atrás
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-step" onclick="if (validarArchivosCarnet()) { nextStep(8); }">
+                                        Siguiente <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- =========================================== 8. LICENCIA DE CONDUCIR -->
+                    <div class="tab-pane fade" id="step8">
+                        <div class="card border">
+                            <div class="card-body">
+                                <h4 class="mb-3">VIII. LICENCIA DE CONDUCIR</h4>
+                                <hr>
+
+                                <div id="bloqueNoFotoLicencia" style="display: block;">
+                                    <div class="container text-center shadow p-4"
+                                        style="background-color: rgb(237, 255, 234); border-radius: 9px; border-left: 5px solid #07ff07;">
+                                        <h3 style="font-weight: bold;">Si no posees licencia, puedes saltar este paso y
+                                            firmar. </h3>
+                                        <p style="text-decoration: underline; font-size: 18px;"> <span
+                                                class="bi bi-exclamation-circle-fill mx-2"></span> Si tienes licencia de
+                                            conducir vuelve a la pestaña anterior <strong> <a onclick="prevStep(2)">
+                                                    Licencia de Conducir</a> </strong>
+                                            y marca "Sí".</p>
+                                    </div>
+                                </div>
+
+                                <div id="bloqueFotoLicencia" style="display: none;">
+
+                                    <div id="alertaCapturaLicencia" class="in-flex4">
+                                        <strong>Por favor, suba o capture los siguientes documentos.</strong><br>
+                                        Tome en cuenta los siguientes aspectos:
+                                        <ul style="text-align:left;">
+                                            <li>Las imagenes deben verse claras.</li>
+                                            <li>En caso de subir el documento, se recomienda usar formatos como
+                                                <strong>PNG,
+                                                    JPG o JPEG.</strong>
+                                            </li>
+                                            <li>Evite que las imagenes se vean borrosas.</li>
+                                            <li>Evite reflejos o sombras sobre el documento.</li>
+                                            <li>Espere a que la imagen se vea nítida antes tomar y envíar.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="text-center mt-4">
+
+                                        <p style="font-size: large;"><strong>Seleccionar método</strong></p>
+                                        <input type="radio" class="btn-check" name="opcion_licencia"
+                                            id="opcionSubirRadioLicencia" autocomplete="off" checked
+                                            data-target="#panel-subirLicencia">
+                                        <label class="btn btn-outline-primary"
+                                            for="opcionSubirRadioLicencia">Subir</label>
+
+                                        <input type="radio" class="btn-check" name="opcion_licencia"
+                                            id="opcionCapturarRadioLicencia" autocomplete="off"
+                                            data-target="#panel-capturarLicencia">
+                                        <label class="btn btn-outline-primary" for="opcionCapturarRadioLicencia">Usar
+                                            Cámara</label>
+
+                                    </div>
+                                    <hr>
+
+                                    <div class="tab-content" id="nav-tabOpcionesLicencia">
+                                        <div class="content-panel-licencia" id="panel-subirLicencia">
+
+                                            <div class="container">
+                                                <div class="table-responsive tabla-documentos">
+                                                    <table class="table table-hover align-middle">
+                                                        <thead>
+                                                            <tr>
+                                                                <th scope="col">Descripción</th>
+                                                                <th scope="col" class="text-center">Subir Documentos
+                                                                </th>
+                                                                <th scope="col" class="text-center">Acción</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>
+                                                                    <label for="fotoLicenciaFrente"
+                                                                        class="form-label mb-0">
+                                                                        <i class="bi bi-card-image me-2"></i>
+                                                                        <strong>Adjuntar
+                                                                            frente de la licencia de conducir</strong>
+                                                                    </label>
+                                                                </td>
+                                                                <td class="text-center">
+                                                                    <div class="mb-0 mt-3">
+                                                                        <input class="form-control form-control"
+                                                                            type="file" id="fotoLicenciaFrente"
+                                                                            name="fotoLicenciaFrente" required
+                                                                            onchange="previewImage(this, 'previewFrente')">
+                                                                    </div>
+                                                                    <div class="mt-2" id="previewFrenteContainer">
+                                                                        <img id="previewFrente" src=""
+                                                                            alt="Vista previa del Frente"
+                                                                            style="max-width: 100%; max-height: 150px; display: none; border: 1px solid #ccc;">
+                                                                    </div>
+                                                                </td>
+                                                                <td class="text-center">
+                                                                    <button class="btn btn btn-outline-danger"
+                                                                        title="Eliminar archivo"
+                                                                        onclick="limpiarFotoLicencia(this)">
+                                                                        <i class="bi bi-trash"></i> Reiniciar
+                                                                    </button>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <label for="fotoLicenciaReverso"
+                                                                        class="form-label mb-0">
+                                                                        <i class="bi bi-card-image me-2"></i> <strong>
+                                                                            Adjuntar
+                                                                            reverso de la licencia de conducir</strong>
+                                                                    </label>
+                                                                </td>
+                                                                <td class="text-center">
+                                                                    <div class="mb-0 mt-3">
+                                                                        <input class="form-control form-control"
+                                                                            type="file" id="fotoLicenciaReverso"
+                                                                            name="fotoLicenciaReverso" required
+                                                                            onchange="previewImage(this, 'previewReverso')">
+                                                                    </div>
+                                                                    <div class="mt-2" id="previewReversoContainer">
+                                                                        <img id="previewReverso" src=""
+                                                                            alt="Vista previa del Reverso"
+                                                                            style="max-width: 100%; max-height: 150px; display: none; border: 1px solid #ccc;">
+                                                                    </div>
+                                                                </td>
+                                                                <td class="text-center">
+                                                                    <button class="btn btn btn-outline-danger"
+                                                                        title="Eliminar archivo"
+                                                                        onclick="limpiarFotoLicencia(this)">
+                                                                        <i class="bi bi-trash"></i> Reiniciar
+                                                                    </button>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+                                        <div class="content-panel-licencia" id="panel-capturarLicencia"
+                                            style="display: none;">
+                                            <!-- CAPTURAR LICENCIA -->
+                                            <div id="video-container-licencia"
+                                                class="position-relative mx-auto mb-3 mt-4" style="max-width: 400px;">
+                                                <video id="video-licencia" autoplay playsinline muted
+                                                    style="width: 100%; height: auto; border-radius: 8px; border: 2px solid #ccc;"></video>
+                                                <div id="overlay-licencia"
+                                                    style="position: absolute; top:0; left:0; width:100%; height:100%; border:3px dashed #999; border-radius:8px; pointer-events:none;">
+                                                </div>
+                                            </div>
+
+                                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                                <button type="button" id="start-btn-licencia"
+                                                    class="btn btn-primary">Abrir
+                                                    Cámara</button>
+                                                <button type="button" id="capture-btn-licencia" class="btn btn-success"
+                                                    disabled>Capturar Anverso</button>
+                                                <button type="button" id="restart-btn-licencia" class="btn btn-warning"
+                                                    disabled>Reiniciar</button>
+                                            </div>
+
+                                            <!-- Datos ocultos -->
+                                            <input type="hidden" name="foto_frente-licencia" id="foto_frente-licencia">
+                                            <input type="hidden" name="foto_reverso-licencia"
+                                                id="foto_reverso-licencia">
+
+                                            <!-- Previews -->
+                                            <div id="front-preview-licencia" class="mb-3" style="display:none;">
+                                                <h5 class="text-center">Anverso de la Licencia:</h5>
+                                                <div
+                                                    style="padding: 5px; width: 320px; height: 200px; overflow: hidden; margin: auto;">
+                                                    <img id="front-image-licencia"
+                                                        style="width: 100%; height: 100%; object-fit: contain;" />
+                                                </div>
+                                            </div>
+
+                                            <div id="back-preview-licencia" class="mb-3" style="display:none;">
+                                                <h5 class="text-center">Reverso de la Licencia:</h5>
+                                                <div
+                                                    style="padding: 5px; width: 320px; height: 200px; overflow: hidden; margin: auto;">
+                                                    <img id="back-image-licencia"
+                                                        style="width: 100%; height: 100%; object-fit: contain;" />
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+
+
+                                    </div>
+
+                                    <input type="hidden" name="hidden_fotoLicenciaReverso" value="">
+                                    <input type="hidden" name="hidden_fotoLicenciaFrente" value="">
+                                </div>
+
+
+
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary btn-step" onclick="prevStep(7)">
+                                        <i class="bi bi-arrow-left"></i>&nbsp;Atrás
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-step"
+                                        onclick="if (validarArchivosLicencia()) { nextStep(9); }">
+                                        Siguiente <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- =========================================== 9. FIRMA TOTAL -->
+                    <div class="tab-pane fade" id="step9">
+                        <div class="card border">
+                            <div class="card-body">
+                                <!-- Firma -->
+                                <div class="in-flex4">
+                                    <p class="mb-3" style="font-size: 2ch; font-weight: bold;">Declaro que la
+                                        información
+                                        entregada en este documento es fidedigna y
+                                        asumo que, en caso de incurrir en alguna
+                                        omisión, el trámite de Licencia de Conducir que estoy realizando podría ser
+                                        revocado
+                                        por la Municipalidad de Gorbea. </p>
+                                </div> <br>
+
+                                <label for="firma" class="form-label"><b>Firma: </b></label>
+                                <div class="firma-container">
+                                    <canvas id="firma"></canvas>
+                                </div>
+                                <input type="hidden" name="firmaImg" id="firmaImg">
+                                <button type="button" class="btn btn-danger mt-2" onclick="limpiarFirma()">Limpiar
+                                    Firma</button><br> <br>
+
+                                <hr>
+
+                                <div>
+                                    <div>
+                                        <button type="button" class="btn btn-secondary" onclick="prevStep(8)">
+                                            <i class="bi bi-arrow-left"></i> Atrás
+                                        </button>
+                                    </div>
+                                    <div class="text-end">
+                                        <button type="button"
+                                            onclick="document.getElementById('formularioTotal').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }))"
+                                            class="btn btn-success"><i class="bi bi-save"></i> Envíar Solicitud
+                                        </button>
+                                    </div>
+
+
+
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </form>
+
+
+
+            <div class="hidden" style="display: none;" id="boxGracias">
+                <div class="card text-center border-success mb-3"
+                    style="font-family: Arial, Helvetica, sans-serif; background-image: linear-gradient(white, rgb(236, 255, 236)); height: 800px;">
+                    <div class="card-header shadow p-4 mb-4"
+                        style="font-size: xx-large; font-style: italic; font-weight: bold;">¡Envío
+                        Exitoso!</div>
+                    <div class="card-body mt-4" style="padding-top: 20vh">
+                        <h3 class="card-title" style="font-weight: bold;">¡Gracias por completar el formulario!</h4>
+                            <p class="card-text" style="font-size: larger;">Tu información ha sido guardada
+                                correctamente en nuestro sistema.
+                            </p>
+                            <div class="justify-content-center">
+                                <div class="spinner-border" role="status">
+                                    <span class="visually-hidden">Cargando...</span>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+    <div id="footer-end" class="container-fluid ">
+        <footer class="py-3 my-4 sticky-bottom ">
+            <div class="container text-center text-decoration-underline mb-4">
+                <h6>INFORMACIÓN</h6>
+            </div>
+
+            <ul class="nav justify-content-around border-bottom pb-3 mb-2 mt-2">
+                <li class="nav-item mt-2">
+                    <a href="https://www.google.com/maps/place/Ram%C3%B3n+Freire+590,+Gorbea,+Araucan%C3%ADa/@-39.1022643,-72.6776069,17z/data=!3m1!4b1!4m5!3m4!1s0x9614e23813e99f1f:0xa3b4ec3d7e8e8762!8m2!3d-39.1022643!4d-72.6754182?shorturl=1"
+                        class="nav-link px-2 text-body-secondary"><i class="bi bi-geo-alt"></i> Ramon Freire N°590</a>
+                </li>
+                <li class="nav-item mt-3">
+                    <span href="#" class="navbar-brand px-2 text-body-secondary"><i class="bi bi-clock"></i> Horario de
+                        Atención: 9:00 a 14:00 hrs.</span>
+                </li>
+                <li class="nav-item mt-2">
+                    <a href="tel: 45 2 972122" class="nav-link px-2 text-body-secondary"><i class="bi bi-telephone"></i>
+                        45 2 972122 Dpto. Tránsito</a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a href="mailto: transito@municipalidadgorbea.cl" class="nav-link px-2 text-body-secondary"><i
+                            class="bi bi-envelope"></i> transito@municipalidadgorbea.cl</a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a href="https://home.municipalidadgorbea.cl/" class="nav-link px-2 text-body-secondary"><i
+                            class="bi bi-globe"></i> https://municipalidadgorbea.cl/</a>
+                </li>
+            </ul>
+            <p class="text-center text-body-secondary">Municipalidad de Gorbea 2025 © Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
+    <script>
+        let signaturePad = null;
+        let canvasInicializado = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('firma');
+            const firmaImg = document.getElementById('firmaImg');
+            window.addEventListener('resize', () => {
+                setTimeout(() => {
+                    if (canvasInicializado) {
+                        ajustarCanvasYFirma(canvas, firmaImg);
+                        if (signaturePad) {
+                            signaturePad.clear();
+                        }
+                    }
+                }, 150);
+            });
+
+            const observer = new IntersectionObserver(entries => {
+                const entry = entries[0];
+                if (entry.isIntersecting && !canvasInicializado) {
+                    ajustarCanvasYFirma(canvas, firmaImg);
+                    canvasInicializado = true;
+                }
+            });
+
+            observer.observe(canvas);
+        });
+
+        function ajustarCanvasYFirma(canvas, firmaImg) {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+
+            const data = signaturePad ? signaturePad.toData() : null;
+
+            canvas.width = canvas.offsetWidth * ratio;
+            canvas.height = canvas.offsetHeight * ratio;
+
+            canvas.getContext('2d').scale(ratio, ratio);
+
+            if (!signaturePad) {
+                signaturePad = new SignaturePad(canvas, {
+                    penColor: 'black',
+                    backgroundColor: 'white'
+                });
+                signaturePad.onEnd = function () {
+                    if (!signaturePad.isEmpty()) {
+                        firmaImg.value = signaturePad.toDataURL('image/png');
+                    }
+                };
+            } else {
+                signaturePad.clear();
+            }
+            if (data && data.length > 0) {
+                signaturePad.fromData(data);
+            }
+        }
+
+        document.getElementById('sidebarCollapse').addEventListener('click', function () {
+            setTimeout(() => {
+                const canvas = document.getElementById('firma');
+                const firmaImg = document.getElementById('firmaImg');
+
+                if (canvasInicializado && canvas.offsetWidth > 0) {
+                    ajustarCanvasYFirma(canvas, firmaImg);
+                }
+            }, 300);
+        });
+
+        function limpiarFirma() {
+            if (signaturePad) {
+                signaturePad.clear();
+                document.getElementById('firmaImg').value = '';
+            }
+        }
+        document.querySelectorAll('.tab-pane').forEach(tab => {
+            const footers = tab.querySelectorAll('.d-flex.justify-content-between');
+            footers.forEach(footer => {
+                footer.classList.add('step-footer');
+            });
+        });
+        document.querySelectorAll('.tab-pane').forEach(tab => {
+            const singleButtonFooter = tab.querySelector('.text-end.mt-4');
+            if (singleButtonFooter) {
+                singleButtonFooter.classList.add('fixed-bottom-right');
+            }
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+            const stepTabs = document.getElementById("stepTabs");
+
+            function scrollToCenterForceLeft(el) {
+                const container = stepTabs;
+                const elLeft = el.offsetLeft;
+                const elWidth = el.offsetWidth;
+                const containerWidth = container.clientWidth;
+                const maxScroll = container.scrollWidth - containerWidth;
+
+                let scrollTarget = elLeft - (containerWidth / 2) + (elWidth / 2);
+
+                if (elLeft < containerWidth / 2) {
+                    scrollTarget = 0;
+                }
+
+                scrollTarget = Math.max(0, Math.min(scrollTarget, maxScroll));
+
+                container.scrollTo({
+                    left: scrollTarget,
+                    behavior: "smooth"
+                });
+            }
+
+            const observer = new MutationObserver(() => {
+                const active = stepTabs.querySelector(".nav-link.active");
+                if (active) scrollToCenterForceLeft(active);
+            });
+
+            const navLinks = stepTabs.querySelectorAll(".nav-link");
+            navLinks.forEach(link => {
+                observer.observe(link, { attributes: true, attributeFilter: ["class"] });
+            });
+
+            setTimeout(() => {
+                const initial = stepTabs.querySelector(".nav-link.active");
+                if (initial) scrollToCenterForceLeft(initial);
+            }, 300);
+        });
+
+
+        // CARNET
+        document.addEventListener('DOMContentLoaded', () => {
+            // Definición de variables
+            const video = document.getElementById('video');
+            const startBtn = document.getElementById('start-btn');
+            const captureBtn = document.getElementById('capture-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const alerta = document.getElementById('alertaCaptura');
+            const frontPreview = document.getElementById('front-preview');
+            const backPreview = document.getElementById('back-preview');
+
+
+            const alertaHTMLInicial = alerta.innerHTML;
+            const alertaClassInicial = alerta.className;
+
+            let stream = null;
+            let frenteCapturado = false;
+
+            // FUNCIÓN PRINCIPAL: DETENER LA CÁMARA
+            function detenerCamara() {
+                if (stream) {
+                    const tracks = stream.getTracks();
+                    tracks.forEach(track => {
+                        track.stop();
+                    });
+
+                    video.srcObject = null;
+                    stream = null;
+
+                    startBtn.disabled = false;
+                    captureBtn.disabled = true;
+                    restartBtn.disabled = true;
+                }
+            }
+
+
+            function limpiarCamposCapturaUI() {
+                // 1. Resetear el estado de captura y campos ocultos
+                frenteCapturado = false;
+                document.getElementById('foto_frente').value = '';
+                document.getElementById('foto_reverso').value = '';
+                frontPreview.style.display = 'none';
+                backPreview.style.display = 'none';
+
+                alerta.className = alertaClassInicial;
+                alerta.innerHTML = alertaHTMLInicial;
+
+                // 3. Resetear el texto del botón de captura
+                captureBtn.textContent = 'Capturar Anverso';
+            }
+
+            window.detenerCapturaCarnet = detenerCamara;
+            window.limpiarCapturaCarnet = limpiarCamposCapturaUI;
+
+            // 1. INICIAR CÁMARA
+            startBtn.addEventListener('click', async () => {
+                try {
+                    // ... (Carga de la cámara) ...
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: {
+                            facingMode: { ideal: "environment" },
+                            width: { ideal: 1280 },
+                            height: { ideal: 720 }
+                        }
+                    });
+
+                    video.srcObject = stream;
+                    video.play();
+
+                    startBtn.disabled = true;
+                    captureBtn.disabled = false;
+                    restartBtn.disabled = false;
+                    frenteCapturado = false;
+
+                    alerta.className = 'alert alert-warning';
+                    alerta.innerHTML = `Ahora coloque el <strong>ANVERSO</strong> del carnet dentro del recuadro y presione <strong>Capturar Anverso</strong>.`;
+                    captureBtn.textContent = 'Capturar Anverso';
+                } catch (err) {
+                    alert("No se pudo acceder a la cámara. Verifique permisos del navegador.");
+                    console.error("Error al iniciar cámara:", err);
+                }
+            });
+
+            // 2. CAPTURAR FOTO 
+            captureBtn.addEventListener('click', () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const base64 = canvas.toDataURL('image/jpeg');
+
+                if (!frenteCapturado) {
+                    // ... (Captura del Anverso) ...
+                    document.getElementById('foto_frente').value = base64;
+                    document.getElementById('front-image').src = base64;
+                    frontPreview.style.display = 'block';
+
+                    frenteCapturado = true;
+                    captureBtn.textContent = 'Capturar Reverso';
+
+                    alerta.className = 'alert alert-warning';
+                    alerta.innerHTML = `<strong>¡Anverso capturado correctamente!</strong><br>Ahora coloque el <strong>REVERSO</strong> del carnet y presione <strong>Capturar Reverso</strong>.`;
+                } else {
+                    // Captura del REVERSO
+                    document.getElementById('foto_reverso').value = base64;
+                    document.getElementById('back-image').src = base64;
+                    backPreview.style.display = 'block';
+
+                    detenerCamara();
+
+                    captureBtn.disabled = true;
+                    alerta.className = 'alert alert-success';
+                    alerta.innerHTML = `<strong>¡Captura completada correctamente!</strong> La cámara ha sido desactivada. Puede continuar al siguiente paso.`;
+                }
+            });
+
+            // 3. REINICIAR 
+            restartBtn.addEventListener('click', () => {
+                detenerCamara();
+                limpiarCamposCapturaUI(); // Restablece el mensaje inicial
+            });
+
+            // 4. Función de validación (Sin cambios)
+            window.validarCedula = function () {
+                const frente = document.getElementById('foto_frente').value;
+                const reverso = document.getElementById('foto_reverso').value;
+
+                if (!frente || !reverso) {
+                    let msg = "Debe capturar ";
+                    if (!frente && !reverso) msg += "ambos lados del Carnet.";
+                    else if (!frente) msg += "el anverso del Carnet.";
+                    else msg += "el reverso del Carnet.";
+
+                    alerta.className = 'alert alert-danger';
+                    alerta.innerHTML = `<strong>${msg}</strong>`;
+                    return false;
+                }
+                return true;
+            };
+
+            // 5. Lógica del focus ring (Sin cambios)
+            const container = document.getElementById('video-container');
+            const focusRing = document.createElement('div');
+            focusRing.style.position = 'absolute';
+            focusRing.style.width = '100px';
+            focusRing.style.height = '100px';
+            focusRing.style.border = '2px solid yellow';
+            focusRing.style.borderRadius = '50%';
+            focusRing.style.pointerEvents = 'none';
+            focusRing.style.display = 'none';
+            focusRing.style.transition = 'opacity 0.2s';
+            focusRing.style.zIndex = '999';
+            container.appendChild(focusRing);
+
+            video.addEventListener('click', (e) => {
+                const rect = video.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                focusRing.style.left = `${x}px`;
+                focusRing.style.top = `${y}px`;
+                focusRing.style.transform = 'translate(-50%, -50%)';
+                focusRing.style.display = 'block';
+                focusRing.style.opacity = '1';
+
+                setTimeout(() => focusRing.style.opacity = '0', 500);
+                setTimeout(() => focusRing.style.display = 'none', 800);
+            });
+        });
+
+
+        // CAPTURA CEDULA DE CONDUCIR
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const videoLicencia = document.getElementById('video-licencia');
+            const startBtnLicencia = document.getElementById('start-btn-licencia');
+            const captureBtnLicencia = document.getElementById('capture-btn-licencia');
+            const restartBtnLicencia = document.getElementById('restart-btn-licencia');
+
+            const alertaLicencia = document.getElementById('alertaCapturaLicencia') || document.getElementById('alertaCaptura');
+
+            const frontPreviewLicencia = document.getElementById('front-preview-licencia');
+            const backPreviewLicencia = document.getElementById('back-preview-licencia');
+
+            // Asumiendo que guardaste el HTML inicial de la alerta si usas alertaCaptura
+            const alertaHTMLInicialLicencia = alertaLicencia ? alertaLicencia.innerHTML : '';
+            const alertaClassInicialLicencia = alertaLicencia ? alertaLicencia.className : '';
+
+            let streamLicencia = null;
+            let frenteCapturadoLicencia = false;
+
+            function detenerCamaraLicencia() {
+                if (streamLicencia) {
+                    const tracks = streamLicencia.getTracks();
+                    tracks.forEach(track => {
+                        track.stop();
+                    });
+
+                    videoLicencia.srcObject = null;
+                    streamLicencia = null;
+
+                    startBtnLicencia.disabled = false;
+                    captureBtnLicencia.disabled = true;
+                    restartBtnLicencia.disabled = true;
+                }
+            }
+
+            function limpiarCamposCapturaUILicencia() {
+                frenteCapturadoLicencia = false;
+                document.getElementById('foto_frente-licencia').value = '';
+                document.getElementById('foto_reverso-licencia').value = '';
+                frontPreviewLicencia.style.display = 'none';
+                backPreviewLicencia.style.display = 'none';
+
+                // Resetear la alerta y clase al estado inicial
+                if (alertaLicencia) {
+                    alertaLicencia.className = alertaClassInicialLicencia;
+                    alertaLicencia.innerHTML = alertaHTMLInicialLicencia;
+                }
+
+                captureBtnLicencia.textContent = 'Capturar Anverso';
+            }
+
+            window.detenerCapturaLicencia = detenerCamaraLicencia;
+            window.limpiarCapturaLicencia = limpiarCamposCapturaUILicencia;
+
+            // 1. INICIAR CÁMARA
+            startBtnLicencia.addEventListener('click', async () => {
+                // Detener la otra cámara por si acaso (si es necesario)
+                if (typeof window.detenerCapturaLicencia === 'function') {
+                    window.detenerCapturaLicencia();
+                }
+
+                try {
+                    streamLicencia = await navigator.mediaDevices.getUserMedia({
+                        video: {
+                            facingMode: { ideal: "environment" },
+                            width: { ideal: 1280 },
+                            height: { ideal: 720 }
+                        }
+                    });
+
+                    videoLicencia.srcObject = streamLicencia;
+                    videoLicencia.play();
+
+                    startBtnLicencia.disabled = true;
+                    captureBtnLicencia.disabled = false;
+                    restartBtnLicencia.disabled = false;
+                    frenteCapturadoLicencia = false;
+
+                    if (alertaLicencia) {
+                        alertaLicencia.className = 'alert alert-warning';
+                        alertaLicencia.innerHTML = `Ahora coloque el <strong>ANVERSO</strong> de la licencia y presione <strong>Capturar Anverso</strong>.`;
+                    }
+                    captureBtnLicencia.textContent = 'Capturar Anverso';
+                } catch (err) {
+                    alert("No se pudo acceder a la cámara para la licencia. Verifique permisos.");
+                    console.error("Error al iniciar cámara Licencia:", err);
+                }
+            });
+
+            // 2. CAPTURAR FOTO
+            captureBtnLicencia.addEventListener('click', () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = videoLicencia.videoWidth;
+                canvas.height = videoLicencia.videoHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(videoLicencia, 0, 0, canvas.width, canvas.height);
+                const base64 = canvas.toDataURL('image/jpeg');
+
+                if (!frenteCapturadoLicencia) {
+                    // Captura del ANVERSO
+                    document.getElementById('foto_frente-licencia').value = base64;
+                    document.getElementById('front-image-licencia').src = base64;
+                    frontPreviewLicencia.style.display = 'block';
+
+                    frenteCapturadoLicencia = true;
+                    captureBtnLicencia.textContent = 'Capturar Reverso';
+
+                    if (alertaLicencia) {
+                        alertaLicencia.className = 'alert alert-warning';
+                        alertaLicencia.innerHTML = `<strong>¡Anverso capturado!</strong><br>Ahora coloque el <strong>REVERSO</strong> y presione <strong>Capturar Reverso</strong>.`;
+                    }
+                } else {
+                    // Captura del REVERSO
+                    document.getElementById('foto_reverso-licencia').value = base64;
+                    document.getElementById('back-image-licencia').src = base64;
+                    backPreviewLicencia.style.display = 'block';
+
+                    detenerCamaraLicencia();
+
+                    captureBtnLicencia.disabled = true;
+                    if (alertaLicencia) {
+                        alertaLicencia.className = 'alert alert-success';
+                        alertaLicencia.innerHTML = `<strong>¡Captura completada!</strong> La cámara de licencia ha sido desactivada.`;
+                    }
+                }
+            });
+
+            // 3. REINICIAR 
+            restartBtnLicencia.addEventListener('click', () => {
+                detenerCamaraLicencia();
+                limpiarCamposCapturaUILicencia();
+                // El botón de inicio ya se habilita en detenerCamaraLicencia()
+            });
+
+            window.validarLicenciaCaptura = function () {
+                const frenteLicencia = document.getElementById('foto_frente-licencia').value;
+                const reversoLicencia = document.getElementById('foto_reverso-licencia').value;
+
+                if (!frenteLicencia || !reversoLicencia) {
+                    let msg = "Debe capturar ";
+                    if (!frenteLicencia && !reversoLicencia) msg += "ambos lados de la Licencia.";
+                    else if (!frenteLicencia) msg += "el anverso de la Licencia.";
+                    else msg += "el reverso de la Licencia.";
+
+                    alertaLicencia.className = 'alert alert-danger';
+                    alertaLicencia.innerHTML = `<strong>${msg}</strong>`;
+                    return false;
+                }
+                return true;
+            };
+
+            const containerLicencia = document.getElementById('video-container-licencia');
+            const focusRingLicencia = document.createElement('div');
+            focusRingLicencia.style.position = 'absolute';
+            focusRingLicencia.style.width = '100px';
+            focusRingLicencia.style.height = '100px';
+            focusRingLicencia.style.border = '2px solid yellow';
+            focusRingLicencia.style.borderRadius = '50%';
+            focusRingLicencia.style.pointerEvents = 'none';
+            focusRingLicencia.style.display = 'none';
+            focusRingLicencia.style.transition = 'opacity 0.2s';
+            focusRingLicencia.style.zIndex = '999';
+            containerLicencia.appendChild(focusRingLicencia);
+
+            video.addEventListener('click', (e) => {
+                const rect = video.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                focusRingLicencia.style.left = `${x}px`;
+                focusRingLicencia.style.top = `${y}px`;
+                focusRingLicencia.style.transform = 'translate(-50%, -50%)';
+                focusRingLicencia.style.display = 'block';
+                focusRingLicencia.style.opacity = '1';
+
+                setTimeout(() => focusRingLicencia.style.opacity = '0', 500);
+                setTimeout(() => focusRingLicencia.style.display = 'none', 800);
+            });
+        });
+
+
+
+    </script>
+
+    <script src="index.js"></script>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/main.js"></script>
+
+
+    <div id="cargarOver" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner mb-3 mt-3"></div>
+            <p>Evíando solicitud, por favor espera...</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

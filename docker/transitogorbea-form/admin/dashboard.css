@@ -1,0 +1,243 @@
+#btn-agregar-admin {
+    margin-bottom: 10px;
+}
+
+#tituloPanel {
+    font-weight: 600px;
+}
+
+.dashboard-title {
+    margin-top: 50px;
+    margin-bottom: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    border-bottom: dashed 1px #757575;
+    padding-bottom: 10px;
+}
+
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-bar input[type="text"] {
+    padding: 8px 10px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.search-bar button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-bar button:first-of-type {
+    background-color: #1976d2;
+    color: white;
+}
+
+.search-bar button:first-of-type:hover {
+    background-color: #0d47a1;
+}
+
+.search-bar button:last-of-type {
+    background-color: #dc3545;
+    color: white;
+}
+
+.search-bar button:last-of-type:hover {
+    background-color: #bb2d3b;
+}
+
+
+
+#paginacion {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    margin-top: 2rem;
+}
+
+#paginacion button {
+    background-color: #ffffff;
+    color: #0d47a1;
+    border: 2px solid #0d47a1;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#paginacion button:hover {
+    background-color: #0d47a1;
+    color: white;
+    cursor: pointer;
+}
+
+#paginacion button.btn-primary {
+    background-color: #0d47a1;
+    color: white;
+    border-color: #0d47a1;
+}
+
+#paginacion button.btn-primary:hover {
+    background-color: #1565c0;
+    border-color: #1565c0;
+}
+
+#paginacion button.btn-outline-secondary {
+    background-color: white;
+    color: #6c757d;
+    border: 1px solid #6c757d;
+}
+
+#paginacion button.btn-outline-secondary:hover {
+    background-color: #6c757d;
+    color: white;
+}
+
+@media (max-width: 576px) {
+    #paginacion button {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .dashboard-title {
+        font-size: 1.5rem;
+    }
+
+    .search-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.btn-pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #dc3545;
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-pdf:hover {
+    background-color: #b02a37;
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-pdf i {
+    font-size: 1.2rem;
+}
+
+.btn-pdf-pic {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #239132;
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-pdf-pic:hover {
+    background-color: #1c7728;
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-pdf-pic i {
+    font-size: 1.2rem;
+}
+
+.d-none {
+    display: none !important;
+}
+
+.search-bar2 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search-bar2 button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-bar2 button:last-of-type {
+    background-color: #198754;
+    color: white;
+}
+
+.search-bar2 button:last-of-type:hover {
+    background-color: #006033;
+}
+
+.tabla-demo {
+    width:max-content;
+    margin: 0 auto;
+    border-collapse: collapse;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    font-size: 0.95rem;
+    background-color: white;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.tabla-demo th {
+    background-color: #0062c4;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.tabla-demo td {
+    padding: 10px;
+    color: #333;
+}
+
+.tabla-demo tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+.tabla-demo tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+.tabla-demo th,
+.tabla-demo td {
+    border: 1px solid #212529;
+}
